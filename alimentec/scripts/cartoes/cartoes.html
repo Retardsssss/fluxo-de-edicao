@@ -33,6 +33,24 @@ const US=`<svg viewBox="0 0 100 100" width="100%" height="100%">${[...Array(13)]
 const BR=`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#009b3a"/><polygon points="50,12 92,50 50,88 8,50" fill="#fedf00"/><circle cx="50" cy="50" r="22" fill="#002776"/><path d="M29 46 Q50 38 71 52" stroke="#fff" stroke-width="4" fill="none"/></svg>`;
 
 const CARDS={
+ gancho:{d:2.8,draw(t){const e=env(t,2.8,.3);const a=backOut(t/.3),b=backOut((t-.25)/.3),sh=t>.55&&t<.85?Math.sin(t*80)*6:0;return `
+  <div class="abs" style="top:120px;opacity:${e.o};transform:translateX(${sh}px)">
+   <div class="pill" style="font-size:50px;transform:scale(${a}) rotate(-2deg);text-align:center;line-height:1.15">TEM ADITIVO DE<br><span class="acc">SOLA DE SAPATO</span></div>
+   <div class="pill" style="margin-top:14px;font-size:56px;background:#a1b9d4;color:#1d1e4a;transform:scale(${b}) rotate(2deg)">NO SEU PÃO? <span style="font-family:'Noto Color Emoji'">🍞👟</span></div>
+  </div>`}},
+ fim:{d:3.5,draw(t){const a=expoOut(t/.5),b=backOut((t-.35)/.35),c=expoOut((t-.7)/.4);return `<div style="position:absolute;inset:0;background:rgba(29,30,74,${.9*a})"></div>
+  <div class="abs" style="top:470px">
+   <div class="sub" style="font-size:44px;opacity:${c}">ENGENHARIA DE ALIMENTOS</div>
+   <div class="pill" style="margin-top:20px;font-size:62px;transform:scale(${b});text-align:center;line-height:1.15">CIÊNCIA,<br><span class="acc">NÃO SENSACIONALISMO</span></div>
+  </div>`}},
+ e_pao:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">🍞</div>`}},
+ e_sapato:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">👟</div>`}},
+ e_yoga:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">🧘</div>`}},
+ e_lab:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">🧪</div>`}},
+ e_alivio:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">😌</div>`}},
+ e_ironia:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">🙃</div>`}},
+ e_lupa:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">🔍</div>`}},
+ e_lei:{d:1.4,draw(t){const e=env(t,1.4,.28),w=Math.sin(t*9)*6*(1-clamp(t/1.2));return `<div style="position:absolute;right:50px;top:180px;font-family:'Noto Color Emoji';font-size:150px;transform:scale(${e.s}) rotate(${w}deg);opacity:${e.o};filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))">⚖️</div>`}},
  lei_br:{d:3.4,draw(t){const e=env(t,3.4,.4),h=expoOut((t-.7)/.6);return `
   <div class="abs" style="top:110px;transform:translateY(${(1-expoOut(t/.45))*-260}px) rotate(${2-2*expoOut(t/.45)}deg);opacity:${e.o}"><div class="doc">
    <h3>BRASIL · Anvisa</h3>
