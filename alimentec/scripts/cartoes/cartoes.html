@@ -33,6 +33,19 @@ const US=`<svg viewBox="0 0 100 100" width="100%" height="100%">${[...Array(13)]
 const BR=`<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#009b3a"/><polygon points="50,12 92,50 50,88 8,50" fill="#fedf00"/><circle cx="50" cy="50" r="22" fill="#002776"/><path d="M29 46 Q50 38 71 52" stroke="#fff" stroke-width="4" fill="none"/></svg>`;
 
 const CARDS={
+ lei_br:{d:3.4,draw(t){const e=env(t,3.4,.4),h=expoOut((t-.7)/.6);return `
+  <div class="abs" style="top:110px;transform:translateY(${(1-expoOut(t/.45))*-260}px) rotate(${2-2*expoOut(t/.45)}deg);opacity:${e.o}"><div class="doc">
+   <h3>BRASIL · Anvisa</h3>
+   Aditivos alimentares são regulados por <span style="background:linear-gradient(90deg,#a1b9d4 ${h*100}%,transparent ${h*100}%)">RDC nº 778/2023 e IN nº 211/2023</span>, com lista de aditivos permitidos e limites máximos.
+   <div style="font-family:Belleza;font-size:22px;color:#666;margin-top:12px">Agência Nacional de Vigilância Sanitária</div></div></div>`}},
+ verdade:{d:3.0,draw(t){const e=env(t,3.0,.3);const a=backOut((t-.0)/.3),b=backOut((t-.35)/.3),v=backOut((t-.7)/.25);const sw=Math.sin(clamp((t-1.0)/1.6)*Math.PI*3)*(1-clamp((t-1.0)/1.6));return `
+  <div class="abs" style="top:150px;opacity:${e.o};transform:scale(${e.s})">
+   <div style="display:flex;align-items:center;gap:22px">
+    <div class="pill" style="font-size:52px;background:#75a679;transform:scale(${a}) rotate(${-4*sw}deg)">VERDADE</div>
+    <div class="sub" style="font-size:54px;transform:scale(${v})">ou</div>
+   </div>
+   <div class="pill" style="margin-top:22px;font-size:52px;background:#cf5758;transform:scale(${b}) rotate(${4*sw}deg)">SENSACIONALISMO?</div>
+  </div>`}},
  azo:{d:2.6,draw(t){const e=env(t,2.6),f=expoOut((t-.25)/.35);return `
   <div class="abs" style="top:200px;transform:scale(${e.s});opacity:${e.o}"><div class="pill" style="font-size:54px">AZODI<span class="acc">CARBON</span>AMIDA</div></div>
   <div class="abs" style="top:330px;opacity:${e.o*f};transform:translateY(${(1-f)*30}px)"><div class="sub" style="font-size:40px">C₂H₄N₄O₂ · melhorador de farinha</div></div>`}},
